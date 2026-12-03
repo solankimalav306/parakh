@@ -24,6 +24,7 @@ import { Crystal, Logo } from '../ui';
             <span class="label">First-time setup</span>
             <h2 class="serif">Create your workspace</h2>
             <p class="muted">You will be the administrator. You can invite your team afterwards.</p>
+            @if (status()?.needsSetupCode) { <label class="field">Setup code <span class="muted">from your hosting settings</span><input type="password" [value]="f().setupCode" (input)="set('setupCode', $any($event.target).value)" autocomplete="off"/></label> }
             <label class="field">Company or workspace name<input [value]="f().workspace" (input)="set('workspace', $any($event.target).value)" autocomplete="organization"/></label>
             <label class="field">Your name<input [value]="f().name" (input)="set('name', $any($event.target).value)" autocomplete="name"/></label>
             <label class="field">Work email<input type="email" [value]="f().email" (input)="set('email', $any($event.target).value)" autocomplete="email"/></label>
@@ -58,8 +59,8 @@ export class Login implements OnInit {
   private api = inject(Api);
   private auth = inject(Auth);
   private router = inject(Router);
-  status = signal<{ initialised: boolean; workspace: string | null } | null>(null);
-  f = signal({ workspace: '', name: '', email: '', password: '' });
+  status = signal<{ initialised: boolean; workspace: string | null; needsSetupCode?: boolean } | null>(null);
+  f = signal({ workspace: '', name: '', email: '', password: '', setupCode: '' });
   busy = signal(false); err = signal('');
   async ngOnInit() {
     await this.auth.load();

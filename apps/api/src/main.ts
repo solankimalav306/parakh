@@ -9,6 +9,9 @@ import { embed, crossScore } from './matching/semantic';
 import { loadLlmSettings } from './llm/settings';
 
 async function bootstrap() {
+  if (process.env.NODE_ENV === 'production' && (!process.env.PARAKH_SECRET || process.env.PARAKH_SECRET.length < 24 || /change-me/.test(process.env.PARAKH_SECRET))) {
+    throw new Error('Set PARAKH_SECRET to a long random value (24+ characters) before running in production.');
+  }
   await migrate();
   await loadLlmSettings();
   const app = await NestFactory.create(AppModule, { logger: ['error', 'warn', 'log'] });

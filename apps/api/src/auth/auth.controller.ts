@@ -6,6 +6,7 @@ import { Public, MinRole, audit, cookieHeader, hashPassword, passwordProblem, si
 const secure = (req: any) => req.secure || req.headers['x-forwarded-proto'] === 'https';
 const emailOk = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
+const safeEq = (a: string, b: string) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 @Controller('auth')
 export class AuthController {
   /** Tells the UI whether to show first-run setup or sign-in. */
@@ -13,13 +14,15 @@ export class AuthController {
   async status() {
     const n = (await q1(`SELECT COUNT(*)::int n FROM users`)).n;
     const w = await q1(`SELECT name FROM workspace WHERE id=1`);
-    return { initialised: n > 0, workspace: w?.name ?? null };
+    return { initialised: n > 0, workspace: w?.name ?? null, needsSetupCode: n === 0 && !!process.env.SETUP_TOKEN };
   }
 
   /** First-run only: creates the workspace and its first admin. */
   @Public() @Post('bootstrap')
-  async bootstrap(@Body() b: { workspace: string; name: string; email: string; password: string }, @Req() req: any, @Res({ passthrough: true }) res: any) {
+  async bootstrap(@Body() b: { workspace: string; name: string; email: string; password: string; setupCode?: string }, @Req() req: any, @Res({ passthrough: true }) res: any) {
     if ((await q1(`SELECT COUNT(*)::int n FROM users`)).n > 0) throw new BadRequestException('This workspace is already set up.');
+    const want = process.env.SETUP_TOKEN;
+    if (want && !safeEq(b.setupCode ?? '', want)) throw new BadRequestException('The setup code is not right.');
     if (!b.workspace?.trim() || !b.name?.trim() || !emailOk(b.email ?? '')) throw new BadRequestException('Workspace, your name and a valid email are required.');
     const bad = passwordProblem(b.password ?? '');
     if (bad) throw new BadRequestException(bad);

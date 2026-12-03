@@ -1,0 +1,15 @@
+node_modules
+**/node_modules
+.git
+.venv
+**/dist
+.env
+*.pdf
+*.ppt
+data/uploads
+data/scratch
+data/cache
+data/sanctions/*.csv
+data/sanctions/*.xml
+tools
+services
