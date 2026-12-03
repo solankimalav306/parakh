@@ -119,6 +119,16 @@ export class ApiController {
       FROM runs r JOIN submissions s ON s.id=r.submission_id WHERE ${scopeWhere(scope)} ORDER BY r.id DESC LIMIT 300`);
   }
 
+  /** Permanently removes a case and everything attached to it (flags, traces, calls). Admin only, always audited. */
+  @MinRole('admin') @Delete('runs/:id')
+  async deleteRun(@Param('id') id: string, @Req() req: any) {
+    const r = await q1(`SELECT r.submission_id, s.reference, s.form->>'legalName' AS vendor FROM runs r JOIN submissions s ON s.id=r.submission_id WHERE r.id=$1`, [id]);
+    if (!r) throw new NotFoundException();
+    await q(`DELETE FROM submissions WHERE id=$1`, [r.submission_id]);
+    await audit(req, 'case.deleted', `${r.reference} ${r.vendor ?? ''}`.trim());
+    return { ok: true };
+  }
+
   @Get('runs/:id')
   async run(@Param('id') id: string) {
     const run = await q1(`SELECT r.*, s.kind, s.scenario, s.source, s.reference, s.form FROM runs r JOIN submissions s ON s.id=r.submission_id WHERE r.id=$1`, [id]);

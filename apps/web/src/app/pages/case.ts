@@ -1,6 +1,6 @@
 import { Component, ElementRef, OnDestroy, ViewChild, computed, inject, signal } from '@angular/core';
 import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { API, Api, Auth, COUNTRY, FLAG, TIER, money } from '../core';
 import { Gem, Hallmark, Icon, Purity } from '../ui';
 
@@ -62,6 +62,13 @@ const SUGGEST = ['Why was this flagged?', 'What should I check before deciding?'
               <textarea rows="2" [value]="reason()" (input)="reason.set($any($event.target).value)" placeholder="Why are you changing the verdict?"></textarea>
               <div class="row"><button class="btn gold" (click)="override()">Confirm</button><button class="btn ghost" (click)="acting.set(null)">Cancel</button></div>
             }
+          </div>
+        }
+        @if (status() !== 'running' && auth.isAdmin()) {
+          <div class="va">
+            <span class="label">Admin</span>
+            @if (!confirmDel()) { <button class="btn ghost" (click)="confirmDel.set(true)">Delete case</button> }
+            @else { <span class="muted">This removes the case, its flags and traces for good.</span><div class="row"><button class="btn danger" (click)="remove()">Yes, delete</button><button class="btn ghost" (click)="confirmDel.set(false)">Keep</button></div> }
           </div>
         }
       </section>
@@ -254,6 +261,8 @@ const SUGGEST = ['Why was this flagged?', 'What should I check before deciding?'
 export class CasePage implements OnDestroy {
   private api = inject(Api);
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  confirmDel = signal(false);
   auth = inject(Auth);
   @ViewChild('bottom') endEl?: ElementRef;
   d = signal<any>(null); live = signal<any[]>([]); trs = signal<any[]>([]);
@@ -309,6 +318,7 @@ export class CasePage implements OnDestroy {
   isOpen(n: string) { return !this.closed().has(n); }
   toggle(n: string) { this.closed.update((s) => { const x = new Set(s); x.has(n) ? x.delete(n) : x.add(n); return x; }); }
 
+  async remove() { await this.api.del(`/runs/${this.id}`); this.router.navigate(['/inbox']); }
   async override() { await this.api.post(`/runs/${this.id}/override`, { status: this.acting(), reason: this.reason() }); this.acting.set(null); this.reason.set(''); await this.load(); }
   async dismiss(id: number) { await this.api.post(`/runs/${this.id}/flags/${id}/dismiss`, { reason: this.dReason() }); this.dismissing.set(null); this.dReason.set(''); await this.load(); }
   async ask(text?: string) {
