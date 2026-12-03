@@ -10,7 +10,7 @@ RUN cd apps/web && npx ng build && cd ../api && npx nest build
 
 # ---- runtime: Node + Python (local OCR) 
 FROM node:24-bookworm-slim
-ENV NODE_ENV=production
+ENV NODE_ENV=production NODE_OPTIONS=--max-old-space-size=512
 RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-venv python3-pip ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
@@ -24,7 +24,7 @@ COPY data data
 # the recognition models download on first use; do it now so the first upload is fast
 RUN mkdir -p /tmp/w && cd /tmp/w && printf 'warm' > w.txt && (/opt/ocr/bin/lit parse w.txt --format text -q || true)
 # the multilingual local models download on first use; fetch them now
-RUN cd apps/api && node -e "import('@huggingface/transformers').then(async t=>{await t.pipeline('feature-extraction','Xenova/all-MiniLM-L6-v2');await t.pipeline('text-classification','Xenova/ms-marco-MiniLM-L-6-v2');console.log('models cached')}).catch(e=>console.log('skip',e.message))"
+RUN cd apps/api && node -e "import('@huggingface/transformers').then(async t=>{await t.pipeline('feature-extraction','Xenova/all-MiniLM-L6-v2',{dtype:'q8'});await t.pipeline('text-classification','Xenova/ms-marco-MiniLM-L-6-v2',{dtype:'q8'});console.log('models cached')}).catch(e=>console.log('skip',e.message))"
 RUN mkdir -p data/uploads data/cache
 EXPOSE 3000
 WORKDIR /app/apps/api

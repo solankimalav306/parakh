@@ -13,7 +13,7 @@ export async function embed(text: string): Promise<number[] | null> {
     if (!biEncoder && !tried.bi) {
       tried.bi = true;
       const { pipeline } = await import('@huggingface/transformers');
-      biEncoder = await pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2');
+      biEncoder = await pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2', { dtype: 'q8' });
     }
     if (!biEncoder) return null;
     const out = await biEncoder(text, { pooling: 'mean', normalize: true });
@@ -28,7 +28,7 @@ export async function crossScore(a: string, b: string): Promise<number | null> {
     if (!crossEncoder && !tried.cross) {
       tried.cross = true;
       const { pipeline } = await import('@huggingface/transformers');
-      crossEncoder = await pipeline('text-classification', 'Xenova/ms-marco-MiniLM-L-6-v2');
+      crossEncoder = await pipeline('text-classification', 'Xenova/ms-marco-MiniLM-L-6-v2', { dtype: 'q8' });
     }
     if (!crossEncoder) return null;
     const out = await crossEncoder({ text: a, text_pair: b }, { top_k: 1 });

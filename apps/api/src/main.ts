@@ -36,7 +36,7 @@ async function bootstrap() {
   }
   await app.listen(config.port);
   // warm the local neural models so the first live run isn't slow
-  embed('warm up').then(() => crossScore('acme ltd', 'acme limited')).then(() => console.log('local bi-encoder + cross-encoder ready'));
+  if (process.env.WARM_MODELS === '1') embed('warm up').then(() => crossScore('acme ltd', 'acme limited')).then(() => console.log('local bi-encoder + cross-encoder ready'));
   console.log(`Parakh API on http://localhost:${config.port}/api  (llm=${config.llm.provider}, external=${process.env.EXTERNAL_MODE === 'replay' ? 'recorded' : 'live (real cases) / recorded (sandbox)'})`);
 }
 bootstrap();
