@@ -200,7 +200,7 @@ export async function footprintNode(s: S): Promise<NodeOut> {
   if (await agentOn('footprint')) {
     const r = await runAgent<z.infer<typeof FootprintReport>>({
       runId: s.runId, agent: 'footprint',
-      system: 'You verify that a vendor\'s digital footprint is consistent with the business it claims to be. Check the contact email domain, when it was registered, and whether the website exists and describes the same kind of business in the same place. A very young domain (under 90 days) for a company incorporated years ago is a concern. Missing data is NOT a concern: say "insufficient".',
+      system: 'You verify that a vendor\'s digital footprint is consistent with the business it claims to be. Check the contact email domain, when it was registered, and whether the website exists and describes the same kind of business in the same place. A very young domain (under 90 days) for a company incorporated years ago is a concern. Missing data is NOT a concern: say "insufficient". A website that refuses automated access (403, access denied, captcha) is also NOT a concern: large companies do this.',
       goal: `Vendor:\n${publicIdentity(s)}\nContact email domain: ${domain}\n\nCheck the domain and read the website, then report whether the footprint is consistent with this business.`,
       tools: [checkDomain, fetchWebsite], output: FootprintReport, maxSteps: await maxSteps(),
     });

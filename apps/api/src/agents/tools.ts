@@ -20,6 +20,16 @@ function fixture<T>(name: string, fallback: T): T {
   return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : fallback;
 }
 
+/** Large companies often refuse automated visitors. That says nothing about the business: report it as unknown, never as page content. */
+function blockedNote(r: { status: number; text: string; err?: string }): string | null {
+  const t = r.text.slice(0, 600).toLowerCase();
+  const denied = r.status === 401 || r.status === 403 || r.status === 429 || r.status === 503 || /access denied|forbidden|captcha|are you a robot|attention required|request blocked/.test(t);
+  if (r.status === 0) return `The site could not be reached (${r.err ?? 'no response'}). Treat the website as unknown, not as a concern.`;
+  if (denied) return `The website refused automated access (HTTP ${r.status || 'blocked'}). Many large companies do this. It says nothing about the business: treat the website content as unknown, not as a concern.`;
+  if (r.status >= 400) return `The page returned HTTP ${r.status} and has no usable content. Treat it as unknown.`;
+  return null;
+}
+
 export const searchNews: AgentTool = {
   name: 'search_news',
   description: 'Search recent news for a company name. Returns up to 8 headlines with source, date, URL and a snippet. Put the exact company name in the query.',
@@ -43,8 +53,9 @@ export const fetchPage: AgentTool = {
       return rec ? `${rec.title}\n${rec.snippet}\n(${rec.source}, ${rec.date})` : 'Page not available in recorded sample mode.';
     }
     if (/(^|\.)news\.google\.com$/i.test(new URL(url).hostname)) return 'Google News links are redirect pages and cannot be read directly. Judge from the headline, source and snippet in the search results.';
-    const r = await safeFetch(url);
-    return htmlToText(r.text).slice(0, 2500) || 'The page had no readable text.';
+    const r = await safeFetch(url).catch((e: any) => ({ status: 0, text: '', finalUrl: url, err: e.message as string }));
+    const blocked = blockedNote(r);
+    return blocked ?? (htmlToText(r.text).slice(0, 2500) || 'The page had no readable text.');
   },
 };
 
@@ -103,8 +114,9 @@ export const fetchWebsite: AgentTool = {
   run: async ({ domain }) => {
     const d = domain.toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
     if (!live()) return fixture<Record<string, any>>('footprint.json', {})[d]?.site ?? 'No recorded website content (recorded sample mode).';
-    const r = await safeFetch(`https://${d}`);
-    return htmlToText(r.text).slice(0, 2000) || 'The home page had no readable text.';
+    const r = await safeFetch(`https://${d}`).catch((e: any) => ({ status: 0, text: '', finalUrl: d, err: e.message as string }));
+    const blocked = blockedNote(r);
+    return blocked ?? (htmlToText(r.text).slice(0, 2000) || 'The home page had no readable text.');
   },
 };
 
