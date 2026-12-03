@@ -30,7 +30,7 @@ export async function runAgent<T>(o: {
 }): Promise<AgentResult<T>> {
   if (!llmEnabled()) return { value: null, steps: 0, cached: false, cost: 0, calls: 0, failure: 'AI is off' };
 
-  const key = sha256(['agent', config.llm.provider, modelName(), o.agent, o.system, o.goal, o.tools.map((t) => t.name).join(',')].join('\u0001'));
+  const key = sha256(['agent', useLive() ? 'live' : 'recorded', config.llm.provider, modelName(), o.agent, o.system, o.goal, o.tools.map((t) => t.name).join(',')].join('\u0001'));
   const ttl = useLive() ? ` AND created_at > now() - interval '12 hours'` : '';
   const hit = await q1(`SELECT output FROM llm_cache WHERE key=$1${ttl}`, [key]);
   if (hit) {
