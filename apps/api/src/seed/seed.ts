@@ -174,6 +174,21 @@ async function seedScenarios() {
   }
 }
 
+/** Rebuild any demo documents that are missing (they are generated, not stored in git). */
+export async function ensureDemoDocs() {
+  for (const s of SCENARIOS) {
+    const dir = path.join(D, 'demo', s.id);
+    const meta = path.join(dir, 'scenario.json');
+    const need = !fs.existsSync(meta) || JSON.parse(fs.readFileSync(meta, 'utf8')).docs.some((d: any) => !fs.existsSync(path.join(dir, d.file)));
+    if (!need) continue;
+    try {
+      fs.mkdirSync(dir, { recursive: true });
+      const docsList = await s.make(dir);
+      write(meta, { title: s.title, blurb: s.blurb, expect: s.expect, kind: s.kind, form: s.form, docs: docsList });
+    } catch (e: any) { console.warn(`demo documents for ${s.id} not rebuilt:`, e.message); }
+  }
+}
+
 if (require.main === module) (async () => {
   await migrate();
   await seedFixtures();

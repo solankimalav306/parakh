@@ -7,6 +7,8 @@ import { config } from './core/config';
 import { migrate } from './core/db';
 import { embed, crossScore } from './matching/semantic';
 import { loadLlmSettings } from './llm/settings';
+import { q1 } from './core/db';
+import { seedSandbox, ensureDemoDocs } from './seed/seed';
 
 async function bootstrap() {
   if (process.env.NODE_ENV === 'production' && (!process.env.PARAKH_SECRET || process.env.PARAKH_SECRET.length < 24 || /change-me/.test(process.env.PARAKH_SECRET))) {
@@ -14,6 +16,9 @@ async function bootstrap() {
   }
   await migrate();
   await loadLlmSettings();
+  await ensureDemoDocs();
+  // a fresh deployment has an empty sandbox: load its sample vendors once
+  if (!(await q1(`SELECT 1 x FROM vendors_cache WHERE source='sandbox' LIMIT 1`))) await seedSandbox().catch((e) => console.warn('sandbox seed skipped:', e.message));
   const app = await NestFactory.create(AppModule, { logger: ['error', 'warn', 'log'] });
   app.setGlobalPrefix('api');
   // same-origin app: no open CORS. Security headers on everything.
