@@ -1,0 +1,35 @@
+{
+  "title": "Conflict of interest",
+  "blurb": "Halcyon Facilities Ltd. A director on the registry matches a procurement employee by name, and the registered address is the home address of that employee. A brand-new domain adds to the picture. Compliance is alerted and the vendor is told nothing.",
+  "expect": "pending_review",
+  "kind": "new",
+  "form": {
+    "legalName": "Halcyon Facilities Ltd",
+    "country": "UK",
+    "taxId": "GB448822130",
+    "companyNo": "14400221",
+    "address": "9 Linden Close, Reading RG1 4PQ",
+    "email": "accounts@halcyon-facilities.co.uk",
+    "contactName": "Joan Pryce",
+    "category": "default",
+    "bank": {
+      "accountNumber": "90817263",
+      "code": "16-10-26",
+      "holder": "Halcyon Facilities Ltd"
+    }
+  },
+  "docs": [
+    {
+      "file": "vat-certificate.pdf",
+      "declaredType": "tax_registration"
+    },
+    {
+      "file": "bank-letter.pdf",
+      "declaredType": "bank_proof"
+    },
+    {
+      "file": "certificate-of-incorporation.pdf",
+      "declaredType": "incorporation"
+    }
+  ]
+}

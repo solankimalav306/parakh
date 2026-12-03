@@ -1,0 +1,17 @@
+import { chromium } from 'playwright';
+const out = (n) => new URL(`./out/${n}.png`, import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1');
+const b = await chromium.launch(); const p = await (await b.newContext({ viewport: { width: 1440, height: 1000 } })).newPage();
+const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+await p.addInitScript(() => { try { localStorage.setItem('parakh-theme', 'dark'); } catch {} });
+await p.goto('http://localhost:3000/login', { waitUntil: 'networkidle' }); await p.waitForTimeout(1200);
+await p.screenshot({ path: out('login-dark') });
+await p.locator('input[type=email]').fill('eval@parakh.test'); await p.locator('input[type=password]').fill('EvalPass12345'); await p.getByRole('button', { name: /sign in/i }).click();
+await p.waitForURL(/inbox/); await p.goto('http://localhost:3000/sandbox', { waitUntil: 'networkidle' }); await p.waitForTimeout(600);
+await p.screenshot({ path: out('sandbox-dark') });
+await p.locator('article', { hasText: 'Adverse news' }).getByRole('button', { name: /run scenario/i }).click();
+await p.waitForURL(/cases\/\d+/); await p.waitForTimeout(9000);
+await p.screenshot({ path: out('case-live') });
+await p.waitForFunction(() => !document.querySelector('.verdict.live'), null, { timeout: 120000 }).catch(() => {});
+await p.waitForTimeout(1500);
+await p.screenshot({ path: out('case-done'), fullPage: true });
+console.log('errors:', errs.length ? errs : 'none'); await b.close();

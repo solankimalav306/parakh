@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.angular/
+.venv/
+.env
+*.log
+data/cache/
+data/uploads/
+data/scratch/
+data/sanctions/*.csv
+data/sanctions/*.xml
+# course / case-study material (not part of the product)
+*.pdf
+*.ppt
+*.pptx
+CSE656_Mini_Textbook.html
+tools/**/*.png

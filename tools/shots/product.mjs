@@ -1,0 +1,20 @@
+import { chromium } from 'playwright';
+import fs from 'fs';
+const base = 'http://localhost:3000';
+const theme = process.argv[2] ?? 'dark';
+const out = (n) => new URL(`./out/${n}.png`, import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1');
+fs.mkdirSync(new URL('./out/', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'), { recursive: true });
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: theme });
+const p = await ctx.newPage();
+const errs = []; p.on('pageerror', (e) => errs.push('pageerror ' + e.message)); p.on('console', (m) => m.type() === 'error' && !/favicon|401/.test(m.text()) && errs.push('console ' + m.text()));
+await p.addInitScript((t) => { try { localStorage.setItem('parakh-theme', t); localStorage.setItem('parakh-hide-setup', '0'); } catch {} }, theme);
+await p.goto(base + '/login', { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
+await p.screenshot({ path: out(`login-${theme}`) });
+await p.locator('input[type=email]').fill('eval@parakh.test'); await p.locator('input[type=password]').fill('EvalPass12345'); await p.getByRole('button', { name: /sign in/i }).click();
+await p.waitForURL(/inbox/); await p.waitForTimeout(1500);
+await p.screenshot({ path: out(`inbox-${theme}`) });
+const pages = [['vendors', 'vendors'], ['analytics', 'analytics'], ['agents', 'agents'], ['integrations', 'integrations'], ['team', 'team'], ['sandbox', 'sandbox'], ['new', 'new']];
+for (const [path, name] of pages) { await p.goto(`${base}/${path}`, { waitUntil: 'networkidle' }); await p.waitForTimeout(900); await p.screenshot({ path: out(`${name}-${theme}`), fullPage: path === 'agents' }); }
+console.log('errors:', errs.length ? errs : 'none');
+await b.close();

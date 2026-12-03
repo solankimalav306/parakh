@@ -1,0 +1,17 @@
+import { chromium } from 'playwright';
+const out = (n) => new URL(`./out/${n}.png`, import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1');
+const b = await chromium.launch();
+const p = await (await b.newContext({ viewport: { width: 1360, height: 900 } })).newPage();
+const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+await p.goto('http://localhost:3000/how', { waitUntil: 'networkidle' });
+await p.waitForTimeout(700);
+await p.locator('button.node', { hasText: 'Compare with the vendor master' }).click();
+await p.waitForTimeout(300);
+await p.screenshot({ path: out('how'), fullPage: true });
+await p.goto('http://localhost:3000/settings', { waitUntil: 'networkidle' });
+await p.waitForTimeout(700);
+await p.locator('select').first().selectOption('gemini');
+await p.waitForTimeout(300);
+await p.screenshot({ path: out('settings-ai'), fullPage: false });
+console.log('errors:', errs.length ? errs : 'none');
+await b.close();

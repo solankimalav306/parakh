@@ -1,0 +1,37 @@
+{
+  "title": "Wrong document + expired certificate",
+  "blurb": "Rohan Exports (India) uploads an invoice where the GST certificate should be, and an MSME certificate that expired. Pending, with a precise message to the vendor.",
+  "expect": "pending_vendor",
+  "kind": "new",
+  "form": {
+    "legalName": "Rohan Exports Pvt Ltd",
+    "country": "IN",
+    "taxId": "29AAFCR2345P1ZT",
+    "pan": "AAFCR2345P",
+    "companyNo": "U51909KA2015PTC081234",
+    "address": "18 Residency Road, Bengaluru, Karnataka 560025",
+    "email": "accounts@rohanexports.in",
+    "contactName": "Rohan Iyer",
+    "claimsMsme": true,
+    "category": "default",
+    "bank": {
+      "accountNumber": "50200012345678",
+      "code": "HDFC0001234",
+      "holder": "Rohan Exports Pvt Ltd"
+    }
+  },
+  "docs": [
+    {
+      "file": "gst-certificate.pdf",
+      "declaredType": "tax_registration"
+    },
+    {
+      "file": "bank-letter.pdf",
+      "declaredType": "bank_proof"
+    },
+    {
+      "file": "msme-certificate.pdf",
+      "declaredType": "msme"
+    }
+  ]
+}

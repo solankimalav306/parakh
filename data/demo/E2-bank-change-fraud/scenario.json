@@ -1,0 +1,27 @@
+{
+  "title": "Bank-change fraud",
+  "blurb": "\"Acme Industries Limited\" asks to change its bank account. The new account already belongs to a different vendor. Rejected as a likely impersonation, with no tip-off to the sender.",
+  "expect": "rejected",
+  "kind": "bank_change",
+  "form": {
+    "legalName": "Acme Industries Limited",
+    "country": "UK",
+    "taxId": "GB123456782",
+    "companyNo": "01234567",
+    "address": "14 Foundry Lane, Birmingham B2 4QA",
+    "email": "accounts@acme-industries.co.uk",
+    "contactName": "Accounts Team",
+    "category": "default",
+    "bank": {
+      "accountNumber": "31926819",
+      "code": "30-99-50",
+      "holder": "Zenith Traders Ltd"
+    }
+  },
+  "docs": [
+    {
+      "file": "new-bank-letter.pdf",
+      "declaredType": "bank_proof"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "brightwell-analytics.co.uk": {
+    "resolves": true,
+    "mx": true,
+    "registered": "2019-02-20",
+    "ageDays": 2842,
+    "registrar": "Nominet",
+    "site": "Brightwell Analytics: data and analytics consultancy based in Cambridge, UK. Services: forecasting, BI dashboards. Contact: finance@brightwell-analytics.co.uk"
+  },
+  "northgate-systems.co.uk": {
+    "resolves": true,
+    "mx": true,
+    "registered": "2017-10-30",
+    "ageDays": 3320,
+    "registrar": "Nominet",
+    "site": "Northgate Systems: managed IT services for small businesses in York."
+  },
+  "silverline-components.co.uk": {
+    "resolves": true,
+    "mx": true,
+    "registered": "2016-09-01",
+    "ageDays": 3745,
+    "registrar": "Nominet",
+    "site": "Silverline Components Ltd: precision metal components, Sheffield."
+  },
+  "rohanexports.in": {
+    "resolves": true,
+    "mx": true,
+    "registered": "2015-03-02",
+    "ageDays": 4290,
+    "registrar": "GoDaddy",
+    "site": "Rohan Exports: textile and handicraft exporter, Bengaluru."
+  },
+  "kestrelfreight.com": {
+    "resolves": true,
+    "mx": true,
+    "registered": "2014-01-10",
+    "ageDays": 4710,
+    "registrar": "GoDaddy",
+    "site": "Kestrel Freight Solutions: freight forwarding, Houston, Texas."
+  },
+  "halcyon-facilities.co.uk": {
+    "resolves": true,
+    "mx": true,
+    "registered": "2026-10-22",
+    "ageDays": 41,
+    "registrar": "Namecheap",
+    "site": "Halcyon Facilities: cleaning and building maintenance services. Coming soon."
+  }
+}

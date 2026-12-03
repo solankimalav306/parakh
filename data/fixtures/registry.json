@@ -1,0 +1,69 @@
+[
+  {
+    "country": "UK",
+    "key": "09876543",
+    "legalName": "Brightwell Analytics Ltd",
+    "status": "active",
+    "incorporated": "2019-03-01",
+    "address": "22 Kings Parade, Cambridge CB2 1SJ",
+    "source": "UK Companies House"
+  },
+  {
+    "country": "UK",
+    "key": "01234567",
+    "legalName": "Acme Industries Ltd",
+    "status": "active",
+    "incorporated": "1998-06-12",
+    "address": "14 Foundry Lane, Birmingham B2 4QA",
+    "source": "UK Companies House"
+  },
+  {
+    "country": "UK",
+    "key": "11223344",
+    "legalName": "Silverline Components Ltd",
+    "status": "active",
+    "incorporated": "2016-09-20",
+    "address": "8 Mill Road, Sheffield S1 2AB",
+    "source": "UK Companies House"
+  },
+  {
+    "country": "UK",
+    "key": "14400221",
+    "legalName": "Halcyon Facilities Ltd",
+    "status": "active",
+    "incorporated": "2022-10-11",
+    "address": "9 Linden Close, Reading RG1 4PQ",
+    "directors": [
+      "Marcus A. Bell",
+      "Joan Pryce"
+    ],
+    "source": "UK Companies House"
+  },
+  {
+    "country": "UK",
+    "key": "12345098",
+    "legalName": "Northgate Systems Ltd",
+    "status": "active",
+    "incorporated": "2017-11-02",
+    "address": "5 Station Road, York YO1 6GA",
+    "source": "UK Companies House"
+  },
+  {
+    "country": "IN",
+    "key": "U51909KA2015PTC081234",
+    "legalName": "Rohan Exports Pvt Ltd",
+    "status": "active",
+    "incorporated": "2015-04-17",
+    "address": "18 Residency Road, Bengaluru, Karnataka 560025",
+    "source": "MCA21 (India)"
+  },
+  {
+    "country": "US",
+    "key": "742468135",
+    "legalName": "Kestrel Freight Solutions LLC",
+    "status": "active",
+    "incorporated": "2014-02-03",
+    "address": "2100 Harbor Way, Houston, Texas 77002",
+    "source": "Texas Secretary of State"
+  }
+]

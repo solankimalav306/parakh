@@ -1,0 +1,35 @@
+{
+  "title": "Scanned bank letter (OCR)",
+  "blurb": "Northgate Systems Ltd. The bank letter is a blurry, noisy JPEG scan with no text layer. A local 8M-parameter OCR model reads it on CPU, and the vendor is approved.",
+  "expect": "approved",
+  "kind": "new",
+  "form": {
+    "legalName": "Northgate Systems Ltd",
+    "country": "UK",
+    "taxId": "GB864209713",
+    "companyNo": "12345098",
+    "address": "5 Station Road, York YO1 6GA",
+    "email": "finance@northgate-systems.co.uk",
+    "contactName": "Helen Marsh",
+    "category": "default",
+    "bank": {
+      "accountNumber": "27193846",
+      "code": "20-51-39",
+      "holder": "Northgate Systems Ltd"
+    }
+  },
+  "docs": [
+    {
+      "file": "vat-certificate.pdf",
+      "declaredType": "tax_registration"
+    },
+    {
+      "file": "bank-letter-scan.jpg",
+      "declaredType": "bank_proof"
+    },
+    {
+      "file": "certificate-of-incorporation.pdf",
+      "declaredType": "incorporation"
+    }
+  ]
+}

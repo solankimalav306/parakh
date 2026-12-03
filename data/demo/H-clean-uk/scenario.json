@@ -1,0 +1,35 @@
+{
+  "title": "Clean UK vendor",
+  "blurb": "Brightwell Analytics Ltd. Every document valid; registry, sanctions and news clear. Straight through to Odoo with no AI.",
+  "expect": "approved",
+  "kind": "new",
+  "form": {
+    "legalName": "Brightwell Analytics Ltd",
+    "country": "UK",
+    "taxId": "GB314159283",
+    "companyNo": "09876543",
+    "address": "22 Kings Parade, Cambridge CB2 1SJ",
+    "email": "finance@brightwell-analytics.co.uk",
+    "contactName": "Priya Nair",
+    "category": "default",
+    "bank": {
+      "accountNumber": "63820147",
+      "code": "40-12-76",
+      "holder": "Brightwell Analytics Ltd"
+    }
+  },
+  "docs": [
+    {
+      "file": "vat-certificate.pdf",
+      "declaredType": "tax_registration"
+    },
+    {
+      "file": "bank-letter.pdf",
+      "declaredType": "bank_proof"
+    },
+    {
+      "file": "certificate-of-incorporation.pdf",
+      "declaredType": "incorporation"
+    }
+  ]
+}

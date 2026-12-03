@@ -1,0 +1,30 @@
+{
+  "title": "Adverse news, same-name company dismissed",
+  "blurb": "Kestrel Freight Solutions LLC (Houston). The research step finds a customs-fraud story about this company and a GST-evasion story about a different company with the same name in Mumbai, which it dismisses with a reason.",
+  "expect": "pending_review",
+  "kind": "new",
+  "form": {
+    "legalName": "Kestrel Freight Solutions LLC",
+    "country": "US",
+    "taxId": "74-2468135",
+    "address": "2100 Harbor Way, Houston, Texas 77002",
+    "email": "ar@kestrelfreight.com",
+    "contactName": "J. Hartley",
+    "category": "default",
+    "bank": {
+      "accountNumber": "7788990011",
+      "code": "111000025",
+      "holder": "Kestrel Freight Solutions LLC"
+    }
+  },
+  "docs": [
+    {
+      "file": "w9.pdf",
+      "declaredType": "tax_registration"
+    },
+    {
+      "file": "bank-letter.pdf",
+      "declaredType": "bank_proof"
+    }
+  ]
+}

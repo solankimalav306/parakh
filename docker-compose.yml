@@ -1,0 +1,52 @@
+name: parakh
+
+services:
+  # Parakh's own database: relational + pg_trgm (fuzzy) + pgvector (embeddings) + pg-boss (queue)
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: parakh
+      POSTGRES_PASSWORD: parakh
+      POSTGRES_DB: parakh
+    ports:
+      - "5433:5432"
+    volumes:
+      - parakh-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U parakh -d parakh"]
+      interval: 5s
+      retries: 20
+
+  # Odoo's own database (kept separate from Parakh's)
+  odoo-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+    volumes:
+      - odoo-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 5s
+      retries: 20
+
+  # The customer's ERP: vendor master, bank accounts, payment history
+  odoo:
+    image: odoo:18
+    depends_on:
+      odoo-db:
+        condition: service_healthy
+    environment:
+      HOST: odoo-db
+      USER: odoo
+      PASSWORD: odoo
+    ports:
+      - "8069:8069"
+    volumes:
+      - odoo-data:/var/lib/odoo
+
+volumes:
+  parakh-db:
+  odoo-db:
+  odoo-data:
